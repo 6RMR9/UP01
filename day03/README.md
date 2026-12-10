@@ -43,6 +43,8 @@ python final_day3.py
 
 ## Пример работы `final_day3.py`
 
+![Результат](screenshot.png)
+
 ```text
 Имя участника: Лука
 Возраст: 17
