@@ -35,6 +35,8 @@ python final_day19.py
 
 Результат:
 
+![Результат](screenshot.png)
+
 ```text
 Источник: python.txt чанк: 2
 Оценка: 0.123
