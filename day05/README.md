@@ -46,6 +46,8 @@ Get-Content group_report.txt
 
 ## Результат `final_day5.py`
 
+![Результат](screenshot.png)
+
 ```text
 Иванов — 78 — зачёт
 Петров — 55 — незачёт
