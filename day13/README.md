@@ -33,6 +33,8 @@ python main_before_day14.py
 
 ## Пример
 
+![Результат](screenshot.png)
+
 Вход:
 
 ```text
