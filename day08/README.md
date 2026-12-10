@@ -35,6 +35,8 @@
 
 ## Запуск
 
+![Результат](screenshot.png)
+
 ```bash
 cd day08
 source ../.venv/bin/activate
