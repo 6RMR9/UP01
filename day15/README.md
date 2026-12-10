@@ -37,6 +37,8 @@ class AnswerResult(BaseModel):
 
 ## Результат
 
+![Результат](screenshot.png)
+
 Вход:
 
 ```text
