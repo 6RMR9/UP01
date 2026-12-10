@@ -1,0 +1,12 @@
+source,chunk_id,file,length
+git.txt,1,git_chunk_1.txt,500
+git.txt,2,git_chunk_2.txt,500
+git.txt,3,git_chunk_3.txt,284
+pandas.txt,4,pandas_chunk_1.txt,500
+pandas.txt,5,pandas_chunk_2.txt,500
+pandas.txt,6,pandas_chunk_3.txt,500
+pandas.txt,7,pandas_chunk_4.txt,104
+python.txt,8,python_chunk_1.txt,500
+python.txt,9,python_chunk_2.txt,500
+python.txt,10,python_chunk_3.txt,500
+python.txt,11,python_chunk_4.txt,210

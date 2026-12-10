@@ -1,0 +1,27 @@
+2026-12-10 21:47:16,434 INFO Программа запущена
+2026-12-10 21:47:16,435 INFO Отправка запроса в GigaChat
+2026-12-10 21:47:16,436 ERROR Ошибка запроса: ValidationError
+2026-12-10 21:47:58,752 INFO Программа запущена
+2026-12-10 21:48:21,260 INFO Программа запущена
+2026-12-10 21:48:21,260 INFO Отправка запроса в GigaChat
+2026-12-10 21:48:22,650 INFO HTTP Request: POST https://ngw.devices.sberbank.ru:9443/api/v2/oauth "HTTP/1.1 200 OK"
+2026-12-10 21:49:22,686 ERROR Ошибка запроса: ConnectTimeout
+2026-12-10 21:49:49,016 INFO Программа запущена
+2026-12-10 21:49:49,016 INFO Отправка запроса в GigaChat
+2026-12-10 21:49:50,791 INFO HTTP Request: POST https://ngw.devices.sberbank.ru:9443/api/v2/oauth "HTTP/1.1 200 OK"
+2026-12-10 21:49:51,571 INFO HTTP Request: POST https://api.giga.chat/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-10 21:49:51,572 INFO Успешный структурированный ответ
+2026-12-10 21:52:41,021 INFO Запуск помощника
+2026-12-10 21:52:41,032 INFO Запрос к GigaChat
+2026-12-10 21:52:43,613 INFO HTTP Request: POST https://ngw.devices.sberbank.ru:9443/api/v2/oauth "HTTP/1.1 200 OK"
+2026-12-10 21:53:43,648 ERROR Ошибка запроса: ConnectTimeout
+2026-12-10 21:53:43,653 INFO Запрос к GigaChat
+2026-12-10 21:54:43,658 ERROR Ошибка запроса: ConnectTimeout
+2026-12-10 21:55:02,813 INFO Запуск помощника
+2026-12-10 21:55:02,823 INFO Запрос к GigaChat
+2026-12-10 21:55:04,474 INFO HTTP Request: POST https://ngw.devices.sberbank.ru:9443/api/v2/oauth "HTTP/1.1 200 OK"
+2026-12-10 21:55:07,518 INFO HTTP Request: POST https://api.giga.chat/v2/chat/completions "HTTP/1.1 200 OK"
+2026-12-10 21:55:07,518 INFO Успешный ответ
+2026-12-10 21:55:07,522 INFO Запрос к GigaChat
+2026-12-10 21:55:08,268 INFO HTTP Request: POST https://api.giga.chat/v2/chat/completions "HTTP/1.1 200 OK"
+2026-12-10 21:55:08,269 INFO Успешный ответ
