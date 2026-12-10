@@ -44,6 +44,8 @@ python final_day7.py
 
 ## Результат `final_day7.py`
 
+![Результат](screenshot.png)
+
 ```text
 shape: (3, 5)
 ndim: 2
