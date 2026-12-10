@@ -28,6 +28,8 @@ python final_day17.py
 
 ## Результат
 
+![Результат](screenshot.png)
+
 ```text
 git.txt 1085 -> 1084
 pandas.txt 1305 -> 1304
