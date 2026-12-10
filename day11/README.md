@@ -37,6 +37,8 @@ python day11_basic_request.py
 
 ## Результат
 
+![Результат](screenshot.png)
+
 `check_models.py` выводит доступные модели, включая `GigaChat-2`.
 
 На вопрос «Что такое Python?» GigaChat вернул ответ:
