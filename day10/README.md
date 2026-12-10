@@ -16,11 +16,18 @@
 | `students.csv` | Исходные данные |
 | `start.py` | Примеры `groupby()` |
 | `task05_agg.py` | Несколько показателей через `agg()` |
+| `task08_reset_index.py` | `reset_index()` |
+| `task10_attendance_csv.py` | Средняя посещаемость в CSV |
 | `task09_save_avg.py` | Сохранение средних в CSV |
 | `task11_plot.py` | Первый линейный график |
 | `task13_bar_labels.py` | Столбчатая диаграмма |
 | `task15_group_bar.py` | Средний балл по группам |
 | `task17_students_plot.py` | Баллы студентов |
+| `task20_save_plot.py` | Сохранение графика |
+| `task24_length_error.py` | Ошибка длины данных |
+| `task25_group_analysis.py` | Анализ групп |
+| `task26_category_products.py` | Категории товаров |
+| `task27_tests.py` | Результаты тестов |
 | `final_day10.py` | Итоговая программа |
 | `group_summary.csv` | Итоговая таблица |
 | `group_summary.png` | Итоговый график |
