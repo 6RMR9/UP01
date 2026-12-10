@@ -53,6 +53,10 @@ python final_day9.py
 
 ## Что делает `final_day9.py`
 
+![Результат 1](screenshot.png)
+
+![Результат 2](screenshot2.png)
+
 1. Загружает `students_missing.csv`.
 2. Показывает первые строки и структуру.
 3. Считает пропуски.
