@@ -47,6 +47,8 @@ python main.py
 
 ## Результат
 
+![Результат](screenshot.png)
+
 `main.py` выводит:
 
 ```text
