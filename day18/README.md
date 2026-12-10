@@ -28,6 +28,8 @@ python final_day18.py
 
 ## Результат
 
+![Результат](screenshot.png)
+
 ```text
 git.txt чанков: 3 средняя длина: 428.0
 pandas.txt чанков: 4 средняя длина: 401.0
