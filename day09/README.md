@@ -18,10 +18,17 @@
 | `results.csv` | Результаты |
 | `start.py` | Загрузка и обзор CSV |
 | `task07_filter.py` | Фильтры |
+| `task10_two_conditions.py` | Два условия |
+| `task14_group_sort.py` | Сортировка по группе и баллам |
 | `task13_sort.py` | Сортировка |
 | `task15_columns.py` | Вычисляемые столбцы |
+| `task17_bonus.py` | Бонусные баллы |
 | `task18_missing.py` | Пропуски |
+| `task21_fill_scores.py` | Заполнение средним |
+| `task22_dropna.py` | `dropna` и `reset_index` |
 | `task24_save.py` | Сохранение CSV |
+| `task25_save_filter.py` | Сохранение фильтра |
+| `task29_fix_save.py` | Исправление `to_csv` |
 | `task30_products.py` | Товары из CSV |
 | `task31_results.py` | Результаты из CSV |
 | `final_day9.py` | Итоговая программа |
