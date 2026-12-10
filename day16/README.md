@@ -30,6 +30,8 @@ python final_day16.py
 
 ## Результат
 
+![Результат](screenshot.png)
+
 ```text
 git.txt слов: 147 символов: 1084
 pandas.txt слов: 155 символов: 1304
