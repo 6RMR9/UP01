@@ -14,12 +14,19 @@
 |---|---|
 | `start.py` | Первые `Series` и `DataFrame` |
 | `task05_add_group.py` | Добавление столбца |
+| `task06_characteristics.py` | `shape`, `columns`, `index` |
+| `task10_bonus.py` | Столбец `Баллы+5` |
+| `task14_first_two.py` | Первые две строки |
 | `task09_course.py` | Столбец с одинаковым значением |
 | `task12_iloc.py` | `loc` и `iloc` |
 | `task17_group_filter.py` | Фильтры |
-| `task20_count.py` | Статистика и обзор |
+| `task18_range_filter.py` | Фильтр 70–90 |
+| `task20_count.py` | Статистика |
+| `task21_overview.py` | `head`, `tail`, `info`, `describe` |
+| `task24_attendance.py` | Столбец посещаемости |
 | `task25_fix_dataframe.py` | Исправление DataFrame |
 | `task27_fix_filter.py` | Исправление фильтра |
+| `task28_fix_two_conditions.py` | Скобки в двух условиях |
 | `task29_products.py` | Таблица товаров |
 | `task30_results.py` | Таблица результатов |
 | `task31_attendance.py` | Посещаемость |
