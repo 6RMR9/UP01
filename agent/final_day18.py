@@ -10,7 +10,8 @@ def main():
     target.mkdir(exist_ok=True)
 
     rows = []
-    chunk_id = 1
+    documents = 0
+    total_length = 0
 
     for path in sorted(source.glob("*.txt")):
         text = path.read_text(encoding="utf-8")
@@ -22,25 +23,31 @@ def main():
             (target / name).write_text(chunk, encoding="utf-8")
             rows.append({
                 "source": path.name,
-                "chunk_id": chunk_id,
-                "file": name,
+                "chunk_id": number,
                 "length": len(chunk),
             })
             lengths.append(len(chunk))
-            chunk_id = chunk_id + 1
+            total_length = total_length + len(chunk)
 
         if lengths:
             average = sum(lengths) / len(lengths)
         else:
             average = 0
+        documents = documents + 1
         print(path.name, "чанков:", len(chunks), "средняя длина:", round(average, 1))
 
     with open("chunks_summary.csv", "w", encoding="utf-8", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=["source", "chunk_id", "file", "length"])
+        writer = csv.DictWriter(file, fieldnames=["source", "chunk_id", "length"])
         writer.writeheader()
         writer.writerows(rows)
 
+    total_average = 0
+    if rows:
+        total_average = total_length / len(rows)
+
+    print("Документов:", documents)
     print("Всего чанков:", len(rows))
+    print("Средняя длина по корпусу:", round(total_average, 1))
 
 
 if __name__ == "__main__":

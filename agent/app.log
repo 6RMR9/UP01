@@ -25,3 +25,32 @@
 2026-12-10 21:55:07,522 INFO Запрос к GigaChat
 2026-12-10 21:55:08,268 INFO HTTP Request: POST https://api.giga.chat/v2/chat/completions "HTTP/1.1 200 OK"
 2026-12-10 21:55:08,269 INFO Успешный ответ
+2026-12-10 23:30:58,518 INFO Программа запущена
+2026-12-10 23:30:58,518 INFO Отправка запроса в GigaChat
+2026-12-10 23:30:58,997 INFO HTTP Request: POST https://ngw.devices.sberbank.ru:9443/api/v2/oauth "HTTP/1.1 200 OK"
+2026-12-10 23:31:16,988 INFO HTTP Request: POST https://api.giga.chat/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-10 23:31:16,988 INFO Успешный структурированный ответ
+2026-12-11 00:49:46,354 INFO Программа запущена
+2026-12-11 00:49:49,900 INFO Отправка запроса в GigaChat
+2026-12-11 00:49:50,383 INFO HTTP Request: POST https://ngw.devices.sberbank.ru:9443/api/v2/oauth "HTTP/1.1 200 OK"
+2026-12-11 00:49:52,176 INFO HTTP Request: POST https://api.giga.chat/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 00:49:52,176 INFO Успешный структурированный ответ
+2026-12-11 02:51:04,137 INFO Запуск помощника
+2026-12-11 02:51:04,149 INFO Запрос к GigaChat
+2026-12-11 02:51:04,691 INFO HTTP Request: POST https://ngw.devices.sberbank.ru:9443/api/v2/oauth "HTTP/1.1 200 OK"
+2026-12-11 02:51:05,723 INFO HTTP Request: POST https://api.giga.chat/v2/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 02:51:05,723 INFO Успешный ответ
+2026-12-11 02:51:05,730 INFO Запрос к GigaChat
+2026-12-11 02:51:06,402 INFO HTTP Request: POST https://api.giga.chat/v2/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 02:51:06,403 INFO Успешный ответ
+2026-12-11 02:51:06,408 INFO Запрос к GigaChat
+2026-12-11 02:51:07,079 INFO HTTP Request: POST https://api.giga.chat/v2/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 02:51:07,079 INFO Успешный ответ
+2026-12-11 02:51:07,084 INFO Запрос к GigaChat
+2026-12-11 02:51:08,334 INFO HTTP Request: POST https://api.giga.chat/v2/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 02:51:08,334 INFO Успешный ответ
+2026-12-11 02:51:31,309 INFO Программа запущена
+2026-12-11 02:51:35,971 INFO Программа запущена
+2026-12-11 02:51:35,971 WARNING Пустой ввод
+2026-12-11 02:58:24,322 INFO Программа запущена
+2026-12-11 02:58:24,323 WARNING Пустой ввод

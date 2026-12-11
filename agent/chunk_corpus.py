@@ -2,7 +2,7 @@ import csv
 from pathlib import Path
 
 
-def split_with_overlap(text, chunk_size=500, overlap=100):
+def split_with_overlap(text, chunk_size=300, overlap=50):
     if chunk_size <= 0:
         raise ValueError("chunk_size должен быть больше нуля")
     if overlap < 0:
@@ -32,31 +32,36 @@ def main():
     target.mkdir(exist_ok=True)
 
     rows = []
-    chunk_id = 1
+    total_length = 0
 
     for path in sorted(source.glob("*.txt")):
         text = path.read_text(encoding="utf-8")
         chunks = split_with_overlap(text)
 
-        for number, chunk in enumerate(chunks, start=1):
-            name = path.stem + "_chunk_" + str(number) + ".txt"
+        for chunk_id, chunk in enumerate(chunks, start=1):
+            name = path.stem + "_chunk_" + str(chunk_id) + ".txt"
             (target / name).write_text(chunk, encoding="utf-8")
             rows.append({
                 "source": path.name,
                 "chunk_id": chunk_id,
-                "file": name,
                 "length": len(chunk),
             })
-            chunk_id = chunk_id + 1
+            total_length = total_length + len(chunk)
 
         print(path.name, "чанков:", len(chunks))
 
     with open("chunks_summary.csv", "w", encoding="utf-8", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=["source", "chunk_id", "file", "length"])
+        writer = csv.DictWriter(file, fieldnames=["source", "chunk_id", "length"])
         writer.writeheader()
         writer.writerows(rows)
 
+    average = 0
+    if rows:
+        average = total_length / len(rows)
+
+    print("Документов:", len(list(source.glob("*.txt"))))
     print("Всего чанков:", len(rows))
+    print("Средняя длина по корпусу:", round(average, 1))
     print("Сводка сохранена в chunks_summary.csv")
 
 

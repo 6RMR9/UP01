@@ -1,8 +1,14 @@
+import sys
+
 from search import search
 
 
 def main():
-    question = input("Вопрос: ").strip()
+    if len(sys.argv) > 1:
+        question = sys.argv[1].strip()
+        print("Вопрос:", question)
+    else:
+        question = input("Вопрос: ").strip()
 
     if question == "":
         print("Ошибка: пустой вопрос.")
