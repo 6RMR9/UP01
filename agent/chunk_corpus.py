@@ -2,13 +2,15 @@ import csv
 from pathlib import Path
 
 
-def split_with_overlap(text, chunk_size=300, overlap=50):
+def split_with_overlap(text, chunk_size=300, overlap=50, minimum_length=100):
     if chunk_size <= 0:
         raise ValueError("chunk_size должен быть больше нуля")
     if overlap < 0:
         raise ValueError("overlap не может быть отрицательным")
     if overlap >= chunk_size:
         raise ValueError("overlap должен быть меньше chunk_size")
+    if minimum_length < 0:
+        raise ValueError("minimum_length не может быть отрицательным")
 
     step = chunk_size - overlap
     chunks = []
@@ -17,7 +19,7 @@ def split_with_overlap(text, chunk_size=300, overlap=50):
         chunk = text[start:start + chunk_size].strip()
         if chunk == "":
             continue
-        if len(chunk) < 100 and start > 0:
+        if len(chunk) < minimum_length and start > 0:
             continue
         chunks.append(chunk)
         if start + chunk_size >= len(text):

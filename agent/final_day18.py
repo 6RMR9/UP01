@@ -15,7 +15,7 @@ def main():
 
     for path in sorted(source.glob("*.txt")):
         text = path.read_text(encoding="utf-8")
-        chunks = split_with_overlap(text)
+        chunks = split_with_overlap(text, minimum_length=100)
         lengths = []
 
         for number, chunk in enumerate(chunks, start=1):
