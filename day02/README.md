@@ -71,6 +71,12 @@ python final_day2.py
 
 ## Скриншот int() и float()
 
+```python
+age = int(input("Возраст: "))
+price = float(input("Цена: "))
+print(type(age), type(price))
+```
+
 ![int() и float()](screenshot2.png)
 
 В примере `int(input(...))` превращает возраст в целое число, а `float(input(...))` — цену в дробное.
