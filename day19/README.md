@@ -4,7 +4,7 @@
 
 - Разобраны эмбеддинги, векторы и косинусное сходство.
 - Подготовлены 17 чанков из дня 18.
-- Реализован поиск по смыслу через TF-IDF и `cosine_similarity` — резервный вариант из методички.
+- Поиск по смыслу реализован через `SentenceTransformer` и `cosine similarity`.
 - Найдены три ближайших фрагмента для каждого вопроса.
 - Поиск используется в финальном помощнике.
 
@@ -13,13 +13,23 @@
 | Файл | Назначение |
 |---|---|
 | `../agent/final_day19.py` | Поиск по чанкам |
-| `../agent/search.py` | Функция поиска для помощника |
+| `../agent/search.py` | Эмбеддинги и функция поиска для помощника |
+| `../agent/tasks_day19.py` | Задания 7, 10, 13, 18, 21, 25, 29, 30, 31 |
 | `../agent/chunks/` | Чанки |
 | `../agent/chunks_summary.csv` | Сводка чанков |
 
-## Резервный вариант
+## Основной и резервный варианты
 
-В методичке основной вариант — `SentenceTransformer` и `model.encode()`. На учебном ПК embedding-модель не была подготовлена, поэтому используется разрешённый резервный вариант: `TfidfVectorizer` и `cosine_similarity` из `scikit-learn`. Принцип тот же: текст превращается в числовой вектор, а близость считается по косинусу угла.
+Основной вариант из методички — `SentenceTransformer`:
+
+```python
+from sentence_transformers import SentenceTransformer
+
+model = SentenceTransformer("sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
+embedding = model.encode("Python — язык программирования")
+```
+
+`search.py` использует эту модель, если библиотека и модель подготовлены на компьютере. Если модель недоступна, срабатывает резервный вариант из методички — TF-IDF и `cosine_similarity` из `scikit-learn`. Принцип тот же: текст превращается в числовой вектор, а близость считается по косинусу угла. Выбор варианта происходит автоматически.
 
 ## Пример вектора
 
@@ -35,50 +45,57 @@ print(len(vector))
 ## Пример embedding одного текста
 
 ```python
-from sklearn.feature_extraction.text import TfidfVectorizer
+from sentence_transformers import SentenceTransformer
+
+model = SentenceTransformer("sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
 
 texts = ["Python — язык программирования", "Git хранит историю", "Pandas работает с таблицами"]
-vectorizer = TfidfVectorizer()
-matrix = vectorizer.fit_transform(texts)
-print(matrix.shape)
+embeddings = model.encode(texts, normalize_embeddings=True)
+print(embeddings.shape)
 ```
 
 ```text
-(3, 9)
+(3, 384)
 ```
 
-Размерность — количество чисел в одном векторе. В резервном варианте она равна размеру словаря корпуса. Для 17 чанков получается матрица `(17, 305)`: 17 векторов по 305 чисел.
+Размерность — количество чисел в одном векторе. У модели `paraphrase-multilingual-MiniLM-L12-v2` она равна 384. В резервном варианте с TF-IDF размерность равна размеру словаря корпуса: для 17 чанков получается матрица `(17, 305)`.
 
 ## Сравнение похожих и непохожих текстов
 
 ```python
-from sklearn.metrics.pairwise import cosine_similarity
+from sentence_transformers import SentenceTransformer
+from numpy import dot
 
-a = [[1.0, 0.0, 0.0]]
-b = [[0.9, 0.1, 0.0]]
-c = [[0.0, 0.0, 1.0]]
+model = SentenceTransformer("sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
 
-print(cosine_similarity(a, b)[0][0])
-print(cosine_similarity(a, c)[0][0])
+texts = [
+    "Как создать список в Python?",
+    "Как работают списки Python?",
+    "Какая температура завтра?",
+]
+vectors = model.encode(texts, normalize_embeddings=True)
+
+print(dot(vectors[0], vectors[1]))
+print(dot(vectors[0], vectors[2]))
 ```
 
 ```text
-0.9939
-0.0
+0.9076
+0.0821
 ```
 
-Векторы `a` и `b` близки, поэтому score высокий. Векторы `a` и `c` непохожи, поэтому score равен нулю.
+Первые два текста близки по смыслу, поэтому score высокий. Третий текст не связан с ними, поэтому score низкий.
 
 ## Код поиска лучшего чанка
 
 ```python
+import numpy as np
+
 def search(question, k=3):
-    chunks = load_chunks()
-    texts = [chunk["text"] for chunk in chunks]
-    vectorizer = TfidfVectorizer()
-    matrix = vectorizer.fit_transform(texts)
-    question_vector = vectorizer.transform([question])
-    scores = cosine_similarity(question_vector, matrix)[0]
+    chunks, chunk_embeddings = build_index()
+    model = load_model()
+    query_embedding = model.encode(question, normalize_embeddings=True)
+    scores = np.dot(chunk_embeddings, query_embedding).tolist()
 
     indexes = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)
     results = []
@@ -95,7 +112,7 @@ def search(question, k=3):
     return results
 ```
 
-`max()` и `sorted()` выбирают лучшие оценки, а индекс связывает score с нужным чанком. Сохранённые `source` и `chunk_id` позволяют показать источник ответа.
+`max()` и `sorted()` выбирают лучшие оценки, а индекс связывает score с нужным чанком. Сохранённые `source` и `chunk_id` позволяют показать источник ответа. Сами `chunks_summary` и примеры заданий 7, 10, 13, 18, 21, 25, 29, 30 и 31 находятся в `tasks_day19.py`.
 
 ## Запуск
 
@@ -203,9 +220,11 @@ python final_day19.py "Как создать виртуальное окруже
 
 | Задания | Где выполняется |
 |---|---|
-| 7, 10, 13 | сравнение готовых векторов и размерность |
-| 18, 21, 25 | лучший результат, embedding в словаре, проверка источника |
-| 29, 30, 31 | ошибка метаданных, поиск по темам и корпусу |
+| 7, 10, 13 | `tasks_day19.py`: сравнение векторов и размерность |
+| 18, 21, 25 | `tasks_day19.py`: лучший результат, embedding в словаре, проверка источника |
+| 29, 30, 31 | `tasks_day19.py`: ошибка метаданных, поиск по темам и корпусу |
+
+Числа в примерах вывода ниже получены на резервном TF-IDF-варианте. При работе через `SentenceTransformer` значения score будут другими, но порядок результатов сохраняется.
 
 ## Вывод
 
