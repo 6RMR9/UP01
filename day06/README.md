@@ -62,6 +62,10 @@ python final_day6.py
 
 ## Скриншот проверки версии NumPy
 
+```powershell
+python -c "import numpy; print(numpy.__version__)"
+```
+
 ![Версия NumPy](screenshot2.png)
 
 ## Ответы на контрольные вопросы
