@@ -54,6 +54,85 @@ Python: списки. Список хранит элементы. Пример: 
 Уровень: базовый
 ```
 
+## Пример try / except
+
+```python
+try:
+    response = client.chat.create(request)
+    answer = response.messages[0].content[0].text
+except Exception as error:
+    print("Ошибка запроса. Проверьте настройки и сеть.")
+    logging.error("Ошибка запроса: %s", type(error).__name__)
+```
+
+## Пример логирования
+
+```python
+import logging
+
+logging.basicConfig(
+    filename="app.log",
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(message)s",
+    encoding="utf-8",
+)
+
+logging.info("Программа запущена")
+logging.warning("Пустой ввод")
+logging.error("Ошибка запроса: %s", type(error).__name__)
+```
+
+## Фрагмент app.log
+
+```text
+2026-12-11 00:49:46,354 INFO Программа запущена
+2026-12-11 00:49:49,900 INFO Отправка запроса в GigaChat
+2026-12-11 00:49:52,176 INFO Успешный структурированный ответ
+2026-12-11 02:51:35,971 WARNING Пустой ввод
+```
+
+Ключ API в журнал не записывается.
+
+## Пример Pydantic-модели
+
+```python
+class AnswerResult(BaseModel):
+    topic: str = Field(description="Тема вопроса")
+    summary: str = Field(description="Краткий ответ")
+    example: str = Field(description="Пример кода или команды")
+    difficulty: str = Field(description="Уровень сложности")
+```
+
+## Пример объекта Pydantic
+
+```python
+result = AnswerResult(
+    topic="Списки в Python",
+    summary="Список — упорядоченная коллекция элементов.",
+    example="my_list = [1, 2]",
+    difficulty="базовый",
+)
+print(result.topic)
+```
+
+## Пример chat_parse()
+
+```python
+response, parsed = client.chat_parse(
+    request,
+    response_format=AnswerResult,
+    strict=True,
+)
+print("Тема:", parsed.topic)
+print("Краткий ответ:", parsed.summary)
+```
+
+## Обработанная ошибка
+
+![Ошибка или пустой ввод](screenshot2.png)
+
+При пустом вводе программа выводит сообщение и не отправляет запрос в API.
+
 ## Ответы на вопросы
 
 1. `try` выполняет код, где может быть ошибка.
@@ -83,6 +162,13 @@ Python: списки. Список хранит элементы. Пример: 
 25. В `parsed` находится объект Pydantic.
 26. Поле получают через `parsed.topic`.
 27. При ошибке structured output нужно обработать исключение и повторить запрос.
+
+## Соответствие заданиям
+
+| Задания | Где выполняется |
+|---|---|
+| 8, 11, 15, 19, 22 | `final_day15.py`: ошибка в лог, WARNING, `Field`, `strict=True`, пустой ввод |
+| 26, 27, 28, 29 | обработка `chat_parse()`, анализатор, извлечение данных и классификатор |
 
 ## Вывод
 
