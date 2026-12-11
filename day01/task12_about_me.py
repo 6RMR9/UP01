@@ -1,0 +1,22 @@
+from colorama import Fore, Style
+
+name = input("Введите имя: ")
+surname = input("Введите фамилию: ")
+age = input("Введите возраст: ")
+city = input("Введите город: ")
+group = input("Введите группу: ")
+speciality = input("Введите специальность: ")
+interest = input("Введите интересующую область IT: ")
+goal = input("Введите цель обучения: ")
+
+print(Fore.GREEN + "=== МОЙ ПРОФИЛЬ ===")
+print(Fore.CYAN + "Имя: " + name)
+print(Fore.CYAN + "Фамилия: " + surname)
+print(Fore.CYAN + "Возраст: " + age)
+print(Fore.CYAN + "Город: " + city)
+print(Fore.YELLOW + "Группа: " + group)
+print(Fore.YELLOW + "Специальность: " + speciality)
+print(Fore.YELLOW + "Интерес: " + interest)
+print(Fore.MAGENTA + "Цель: " + goal)
+print(Fore.GREEN + "Профиль создан")
+print(Style.RESET_ALL)

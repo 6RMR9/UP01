@@ -20,7 +20,19 @@
 | `profile.py` | Карточка студента |
 | `colors.py` | Проверка цветного вывода `colorama` |
 | `colored_profile.py` | Цветная карточка |
-| `practice_result.py` | Итоговая программа дня |
+| `practice_result.py` | Итоговая программа основной части |
+| `final_day1.py` | Итоговая самостоятельная программа дня |
+| `python_info.py` | Версия Python через модуль `sys` |
+| `task01_card.py` | Задание 1. Визитка |
+| `task03_gaps.py` | Задание 3. Заполнение пропусков |
+| `task04_extended.py` | Задание 4. Анкета из семи ответов |
+| `task05_order.py` | Задание 5. Правильный порядок строк |
+| `task06_form.py` | Задание 6. Анкета |
+| `task11_color_form.py` | Задание 11. Цветная анкета |
+| `task12_about_me.py` | Задание 12. Профиль пользователя |
+| `task13_project_member.py` | Задание 13. Карточка участника IT-проекта |
+| `answers_day1.txt` | Ответы на задания 1, 7–10, 14 |
+| `mini_project/` | Задание 14. Отдельный мини-проект с окружением |
 | `requirements.txt` | Список библиотек |
 
 ## Запуск
@@ -35,6 +47,7 @@ python profile.py
 python colors.py
 python colored_profile.py
 python practice_result.py
+python final_day1.py
 ```
 
 В Windows PowerShell:

@@ -1,0 +1,11 @@
+name = input("Введите имя: ")
+group = input("Введите группу: ")
+speciality = input("Введите специальность: ")
+interest = input("Введите интересующую область IT: ")
+
+print("=== АНКЕТА СТУДЕНТА ===")
+print("Имя:", name)
+print("Группа:", group)
+print("Специальность:", speciality)
+print("Интерес:", interest)
+print("Анкета заполнена. Проверьте данные перед сдачей.")
