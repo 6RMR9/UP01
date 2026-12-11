@@ -3,7 +3,7 @@
 ## Что сделано
 
 - Создана папка `corpus`.
-- Подготовлены три документа: `python.txt`, `git.txt`, `pandas.txt`.
+- Подготовлены шесть документов по трём темам: Python, Git и Pandas.
 - Изучены источник, метаданные и структура корпуса.
 - Написан `prepare_corpus.py`.
 - Очищенные копии сохранены в `cleaned`.
@@ -12,12 +12,89 @@
 
 | Файл | Назначение |
 |---|---|
-| `../agent/corpus/python.txt` | Документ по Python |
-| `../agent/corpus/git.txt` | Документ по Git |
-| `../agent/corpus/pandas.txt` | Документ по Pandas |
+| `../agent/corpus/python_base.txt` | Основы Python и окружение |
+| `../agent/corpus/python_lang.txt` | Списки, словари, условия, циклы |
+| `../agent/corpus/git_base.txt` | Основы Git и коммиты |
+| `../agent/corpus/git_remote.txt` | Удалённый репозиторий, ветки, `.gitignore` |
+| `../agent/corpus/pandas_base.txt` | Series, DataFrame и CSV |
+| `../agent/corpus/pandas_analysis.txt` | Фильтрация, сортировка, groupby |
 | `../agent/prepare_corpus.py` | Подготовка корпуса |
 | `../agent/final_day16.py` | Итоговая программа дня |
 | `../agent/cleaned/` | Очищенные документы |
+
+## Структура папки corpus
+
+```text
+agent/corpus/
+  git_base.txt
+  git_remote.txt
+  pandas_analysis.txt
+  pandas_base.txt
+  python_base.txt
+  python_lang.txt
+```
+
+## Код поиска файлов
+
+```python
+from pathlib import Path
+
+corpus = Path("corpus")
+for path in sorted(corpus.glob("*.txt")):
+    print(path.name)
+```
+
+`glob("*.txt")` находит все текстовые файлы, а `sorted()` задаёт постоянный порядок.
+
+## Код чтения всех документов
+
+```python
+documents = []
+for path in sorted(corpus.glob("*.txt")):
+    text = path.read_text(encoding="utf-8")
+    documents.append({"source": path.name, "text": text})
+
+print("Документов:", len(documents))
+```
+
+Словарь `source + text` хранит имя источника вместе с текстом. Это пригодится при поиске и выводе ссылок.
+
+## Функция clean_text()
+
+```python
+def clean_text(text):
+    lines = []
+    for line in text.splitlines():
+        line = line.strip()
+        if line != "":
+            lines.append(line)
+    return "\n".join(lines)
+```
+
+`splitlines()` делит текст на строки, `strip()` убирает пробелы по краям, `join()` собирает строки обратно.
+
+## Проверка пустого документа
+
+```python
+result = clean_text(text)
+if result == "":
+    print("Пустой документ:", path.name)
+    continue
+```
+
+Пустой документ не даёт пользы для поиска, поэтому его нужно обнаружить и пропустить.
+
+## Структура папки cleaned
+
+```text
+agent/cleaned/
+  git_base.txt
+  git_remote.txt
+  pandas_analysis.txt
+  pandas_base.txt
+  python_base.txt
+  python_lang.txt
+```
 
 ## Запуск
 
@@ -33,11 +110,18 @@ python final_day16.py
 ![Результат](screenshot.png)
 
 ```text
-git.txt слов: 147 символов: 1084
-pandas.txt слов: 155 символов: 1304
-python.txt слов: 179 символов: 1410
-Всего документов: 3
+git_base.txt слов: 56 символов: 408
+git_remote.txt слов: 95 символов: 715
+pandas_analysis.txt слов: 70 символов: 671
+pandas_base.txt слов: 89 символов: 675
+python_base.txt слов: 66 символов: 567
+python_lang.txt слов: 117 символов: 885
+Всего документов: 6
 ```
+
+## Скриншот папок
+
+![Папки corpus и cleaned](screenshot2.png)
 
 ## Ответы на вопросы
 
@@ -66,6 +150,13 @@ python.txt слов: 179 символов: 1410
 23. Очищенная копия нужна для следующего этапа.
 24. Следующий этап — нормализация текста.
 
+## Соответствие заданиям
+
+| Задания | Где выполняется |
+|---|---|
+| 9, 12, 15, 18, 21 | `prepare_corpus.py`, `final_day16.py` |
+| 25, 26, 27, 28 | чистка, тематический корпус, таблица и подготовка RAG-корпуса |
+
 ## Вывод
 
-Корпус из трёх документов подготовлен и очищен.
+Корпус из шести документов подготовлен и очищен, у каждого документа сохранено имя источника.
