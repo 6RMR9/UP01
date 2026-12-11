@@ -54,3 +54,26 @@
 2026-12-11 02:51:35,971 WARNING Пустой ввод
 2026-12-11 02:58:24,322 INFO Программа запущена
 2026-12-11 02:58:24,323 WARNING Пустой ввод
+2026-12-11 03:21:18,890 INFO Запрос: вопрос
+2026-12-11 03:21:19,328 INFO HTTP Request: POST https://ngw.devices.sberbank.ru:9443/api/v2/oauth "HTTP/1.1 200 OK"
+2026-12-11 03:21:20,167 INFO HTTP Request: POST https://api.giga.chat/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 03:21:20,172 INFO Успешный ответ: вопрос
+2026-12-11 03:21:20,172 INFO Запрос: студент
+2026-12-11 03:21:20,517 INFO HTTP Request: POST https://ngw.devices.sberbank.ru:9443/api/v2/oauth "HTTP/1.1 200 OK"
+2026-12-11 03:22:20,546 ERROR Ошибка запроса студент: ConnectTimeout
+2026-12-11 03:22:20,546 INFO Запрос: обращение
+2026-12-11 03:22:20,909 INFO HTTP Request: POST https://ngw.devices.sberbank.ru:9443/api/v2/oauth "HTTP/1.1 200 OK"
+2026-12-11 03:22:21,586 INFO HTTP Request: POST https://api.giga.chat/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 03:22:21,587 INFO Успешный ответ: обращение
+2026-12-11 03:22:32,286 INFO Запрос: вопрос
+2026-12-11 03:22:32,599 INFO HTTP Request: POST https://ngw.devices.sberbank.ru:9443/api/v2/oauth "HTTP/1.1 200 OK"
+2026-12-11 03:22:33,447 INFO HTTP Request: POST https://api.giga.chat/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 03:22:33,448 INFO Успешный ответ: вопрос
+2026-12-11 03:22:33,448 INFO Запрос: студент
+2026-12-11 03:22:33,705 INFO HTTP Request: POST https://ngw.devices.sberbank.ru:9443/api/v2/oauth "HTTP/1.1 200 OK"
+2026-12-11 03:22:34,347 INFO HTTP Request: POST https://api.giga.chat/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 03:22:34,348 INFO Успешный ответ: студент
+2026-12-11 03:22:34,348 INFO Запрос: обращение
+2026-12-11 03:22:34,720 INFO HTTP Request: POST https://ngw.devices.sberbank.ru:9443/api/v2/oauth "HTTP/1.1 200 OK"
+2026-12-11 03:22:36,388 INFO HTTP Request: POST https://api.giga.chat/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-11 03:22:36,389 INFO Успешный ответ: обращение
