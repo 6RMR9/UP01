@@ -17,6 +17,125 @@
 | `../agent/chunks/` | Текстовые чанки |
 | `../agent/chunks_summary.csv` | Сводка |
 
+## Простое разбиение строки
+
+```python
+text = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+chunk_size = 10
+chunks = []
+for start in range(0, len(text), chunk_size):
+    chunks.append(text[start:start + chunk_size])
+print(chunks)
+```
+
+```text
+['ABCDEFGHIJ', 'KLMNOPQRST', 'UVWXYZ']
+```
+
+## Чанкинг с перекрытием
+
+```python
+def split_with_overlap(text, chunk_size, overlap):
+    if overlap >= chunk_size:
+        raise ValueError("overlap должен быть меньше chunk_size")
+    step = chunk_size - overlap
+    chunks = []
+    for start in range(0, len(text), step):
+        chunk = text[start:start + chunk_size].strip()
+        if chunk != "":
+            chunks.append(chunk)
+    return chunks
+```
+
+При `chunk_size=20` и `overlap=5` шаг равен 15, поэтому соседние чанки перекрываются на пять символов.
+
+## Проверка параметров
+
+```python
+if chunk_size <= 0:
+    raise ValueError("chunk_size должен быть больше 0")
+if overlap < 0:
+    raise ValueError("overlap не может быть отрицательным")
+if overlap >= chunk_size:
+    raise ValueError("overlap должен быть меньше chunk_size")
+```
+
+## Словарь чанка
+
+```python
+{
+    "source": "python_lang.txt",
+    "chunk_id": 1,
+    "text": "Список в Python создаётся квадратными скобками...",
+    "length": 299,
+}
+```
+
+## Три соседних чанка
+
+```text
+python_lang_chunk_1.txt:
+Список в Python создаётся квадратными скобками: languages = ["Python", "Java"].
+Элементы списка имеют индексы с нуля. Метод append() добавляет элемент в конец
+списка, а len() возвращает количество элементов.
+
+python_lang_chunk_2.txt:
+: student = {"name": "Анна", "age": 18}. Значение получают по ключу: student["name"].
+Новый ключ добавляется присваиванием. Условия записываются через if, elif и else.
+
+python_lang_chunk_3.txt:
+Цикл for перебирает элементы последовательности, а range() создаёт диапазон чисел.
+Цикл while повторяется, пока условие истинно. Для выхода из цикла используется break.
+```
+
+В соседних чанках видно перекрытие: конец предыдущего фрагмента повторяется в начале следующего. Это ожидаемое поведение `overlap`.
+
+## Папка chunks
+
+```text
+agent/chunks/
+  git_base_chunk_1.txt
+  git_base_chunk_2.txt
+  git_remote_chunk_1.txt
+  git_remote_chunk_2.txt
+  git_remote_chunk_3.txt
+  pandas_analysis_chunk_1.txt
+  pandas_analysis_chunk_2.txt
+  pandas_analysis_chunk_3.txt
+  pandas_base_chunk_1.txt
+  pandas_base_chunk_2.txt
+  pandas_base_chunk_3.txt
+  python_base_chunk_1.txt
+  python_base_chunk_2.txt
+  python_lang_chunk_1.txt
+  python_lang_chunk_2.txt
+  python_lang_chunk_3.txt
+  python_lang_chunk_4.txt
+```
+
+## CSV-сводка
+
+```text
+source,chunk_id,length
+git_base.txt,1,300
+git_base.txt,2,158
+git_remote.txt,1,300
+git_remote.txt,2,300
+git_remote.txt,3,215
+pandas_analysis.txt,1,300
+pandas_analysis.txt,2,300
+pandas_analysis.txt,3,171
+pandas_base.txt,1,300
+pandas_base.txt,2,300
+pandas_base.txt,3,175
+python_base.txt,1,300
+python_base.txt,2,300
+python_lang.txt,1,299
+python_lang.txt,2,300
+python_lang.txt,3,300
+python_lang.txt,4,135
+```
+
 ## Запуск
 
 ```bash
@@ -31,13 +150,26 @@ python final_day18.py
 ![Результат](screenshot.png)
 
 ```text
-git.txt чанков: 3 средняя длина: 428.0
-pandas.txt чанков: 4 средняя длина: 401.0
-python.txt чанков: 4 средняя длина: 427.5
-Всего чанков: 11
+git_base.txt чанков: 2 средняя длина: 229.0
+git_remote.txt чанков: 3 средняя длина: 271.7
+pandas_analysis.txt чанков: 3 средняя длина: 257.0
+pandas_base.txt чанков: 3 средняя длина: 258.3
+python_base.txt чанков: 2 средняя длина: 300.0
+python_lang.txt чанков: 4 средняя длина: 258.5
+Документов: 6
+Всего чанков: 17
+Средняя длина по корпусу: 261.9
 ```
 
-Параметры: `chunk_size=500`, `overlap=100`, минимальная длина 100 символов.
+Параметры: `chunk_size=300`, `overlap=50`, минимальная длина 100 символов.
+
+## Скриншот трёх соседних чанков
+
+![Три соседних чанка](screenshot2.png)
+
+## Скриншот папки chunks
+
+![Папка chunks](screenshot3.png)
 
 ## Ответы на вопросы
 
@@ -57,7 +189,7 @@ python.txt чанков: 4 средняя длина: 427.5
 14. Пустые чанки не нужны.
 15. `minimum_length` отсеивает слишком короткие хвосты.
 16. `source` — имя исходного документа.
-17. `chunk_id` — номер чанка.
+17. `chunk_id` — номер чанка внутри документа.
 18. `enumerate()` даёт номер при переборе.
 19. Длина нужна для сводки.
 20. `Path.stem` — имя файла без расширения.
@@ -65,6 +197,14 @@ python.txt чанков: 4 средняя длина: 427.5
 22. Размер в символах проще для учебного примера.
 23. Следующий этап — эмбеддинги и поиск.
 
+## Соответствие заданиям
+
+| Задания | Где выполняется |
+|---|---|
+| 8, 11, 14 | проверки параметров, `minimum_length` и поле `length` |
+| 18, 22 | визуальная проверка чанков и средняя длина |
+| 25, 29, 30, 31 | CSV-сводка, имя файла, чанкинг одного документа и всего корпуса |
+
 ## Вывод
 
-Корпус нарезан на 11 чанков с перекрытием, сводка сохранена.
+Корпус из шести документов нарезан на 17 чанков с перекрытием, сводка сохранена.
