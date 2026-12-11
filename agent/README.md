@@ -24,6 +24,7 @@
 | `main_before_day14.py` | Версия дня 13 |
 | `main_before_day19.py` | Версия дня 14 без RAG |
 | `final_day15.py` | Pydantic и `chat_parse()` |
+| `tasks_day15.py` | Мини-программы 27–29 |
 | `prepare_corpus.py` | Подготовка корпуса |
 | `normalize_corpus.py` | Очистка текста |
 | `chunk_corpus.py` | Нарезка на чанки |
