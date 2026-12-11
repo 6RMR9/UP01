@@ -8,6 +8,8 @@ df = pd.read_csv("students.csv")
 
 summary = df.groupby("Группа")["Баллы"].agg(["mean", "min", "max", "count"]).reset_index()
 print(summary)
+summary.to_csv("group_analysis.csv", index=False, encoding="utf-8")
+print("Таблица сохранена в group_analysis.csv")
 
 plt.bar(summary["Группа"], summary["mean"])
 plt.title("Средний балл по группам")

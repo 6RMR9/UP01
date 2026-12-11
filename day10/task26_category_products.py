@@ -13,6 +13,8 @@ df = pd.DataFrame({
 
 summary = df.groupby("Категория").agg({"Цена": "mean", "Количество": "sum"}).reset_index()
 print(summary)
+summary.to_csv("categories_summary.csv", index=False, encoding="utf-8")
+print("Таблица сохранена в categories_summary.csv")
 
 plt.bar(summary["Категория"], summary["Цена"])
 plt.title("Средняя цена по категориям")

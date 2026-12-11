@@ -28,6 +28,9 @@
 | `task25_group_analysis.py` | Анализ групп |
 | `task26_category_products.py` | Категории товаров |
 | `task27_tests.py` | Результаты тестов |
+| `group_analysis.csv` | Таблица анализа групп (задание 25) |
+| `categories_summary.csv` | Таблица по категориям (задание 26) |
+| `tests_by_group.png` | График по тестам (задание 27) |
 | `final_day10.py` | Итоговая программа |
 | `group_summary.csv` | Итоговая таблица |
 | `group_summary.png` | Итоговый график |
